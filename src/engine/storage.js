@@ -82,7 +82,7 @@ export function clearAllHistory() {
 export function exportSessionAsJson(session, analysis) {
   const payload = {
     exportedAt: new Date().toISOString(),
-    source: 'Latihan Soal TPA (370 Soal - 2 Paket)',
+    source: 'Latihan Soal TPA (430 Soal - 2 Paket)',
     session: {
       id: session.id,
       title: session.title,

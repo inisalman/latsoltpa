@@ -13,11 +13,11 @@ export const PACKAGES = [
     id: 'paket-2',
     shortLabel: 'Paket 2',
     title: 'Paket 2: TPA Lanjutan & Skolastik',
-    subtitle: '120 soal (35 Verbal, 50 Numerik, 35 Penalaran)',
-    totalQuestions: 120,
-    durationMinutes: 105,
-    subtestDurations: { verbal: 30, numerik: 45, penalaran: 30 },
-    description: 'Paket pengayaan terverifikasi dengan tipe soal modern: Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan.',
+    subtitle: '180 soal (95 Verbal, 50 Numerik, 35 Penalaran)',
+    totalQuestions: 180,
+    durationMinutes: 145,
+    subtestDurations: { verbal: 70, numerik: 45, penalaran: 30 },
+    description: 'Paket pengayaan terverifikasi berisi Sinonim & Antonim ekstra, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan.',
   },
 ];
 
@@ -29,7 +29,7 @@ export const SUBTESTS = [
     indexLabel: '01',
     title: 'Tes Kemampuan Verbal',
     shortTitle: 'Verbal',
-    totalQuestions: 125,
+    totalQuestions: 185,
     durationMinutes: 90,
     description: 'Mengukur perbendaharaan kata akademis, relasi konsep, klasifikasi istilah, dan pemahaman wacana.',
     topics: [
@@ -83,6 +83,6 @@ export const ALL_TOPICS = SUBTESTS.flatMap((s) =>
 export const TOPIC_MAP = Object.fromEntries(ALL_TOPICS.map((t) => [t.id, t]));
 
 export const FULL_EXAM_CONFIG = {
-  totalQuestions: 370,
-  durationMinutes: 335,
+  totalQuestions: 430,
+  durationMinutes: 375,
 };

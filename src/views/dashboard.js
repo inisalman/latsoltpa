@@ -103,7 +103,7 @@ export function renderDashboardView(state) {
       <!-- Package Switcher -->
       <div class="pack-bar" role="group" aria-label="Pilih paket soal">
         <button type="button" class="chip-tab" data-action="select-pack" data-pack="all" aria-pressed="${packId === 'all' ? 'true' : 'false'}">
-          Semua Paket (370 Soal)
+          Semua Paket (${FULL_EXAM_CONFIG.totalQuestions} Soal)
         </button>
         ${PACKAGES.map(
           (p) => `
@@ -118,13 +118,13 @@ export function renderDashboardView(state) {
       <section class="hero-grid" aria-label="Ringkasan kesiapan dan mulai latihan">
         <div class="focal-panel">
           <div>
-            <p class="section-kicker">${activePackMeta ? esc(activePackMeta.title.toUpperCase()) : '2 PAKET TERVERIFIKASI (370 SOAL)'}</p>
+            <p class="section-kicker">${activePackMeta ? esc(activePackMeta.title.toUpperCase()) : `2 PAKET TERVERIFIKASI (${FULL_EXAM_CONFIG.totalQuestions} SOAL)`}</p>
             <h1 class="hero-headline">Latihan Soal TPA &amp; Analisis Jawaban</h1>
             <p class="hero-lead">
               ${
                 activePackMeta
                   ? esc(activePackMeta.description)
-                  : 'Gabungan Paket 1 (250 soal dasar) dan Paket 2 (120 soal lanjutan: Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan).'
+                  : 'Gabungan Paket 1 (250 soal dasar) dan Paket 2 (180 soal lanjutan: 60 Sinonim & 60 Antonim total, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan).'
               }
             </p>
           </div>

@@ -33,7 +33,7 @@ export function renderTopbar({ view, historyCount, theme, mobileMenuOpen }) {
           <span class="hex-stamp" aria-hidden="true">TPA</span>
           <span class="brand-text">
             <span class="brand-title">Latihan Soal TPA</span>
-            <span class="brand-sub">370 Soal &middot; 2 Paket Latihan</span>
+            <span class="brand-sub">430 Soal &middot; 2 Paket Latihan</span>
           </span>
         </button>
 
@@ -68,7 +68,7 @@ export function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Latihan Soal TPA: 370 soal terverifikasi (Paket 1 Dasar 250 soal &amp; Paket 2 Lanjutan 120 soal).</span>
+        <span>Latihan Soal TPA: 430 soal terverifikasi (Paket 1 Dasar 250 soal &amp; Paket 2 Lanjutan 180 soal).</span>
         <span>Data riwayat dan progres tersimpan lokal di peramban Anda.</span>
       </div>
     </footer>

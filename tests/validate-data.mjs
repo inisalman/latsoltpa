@@ -17,9 +17,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
 // 1. Validate total question count & package/subtest/topic breakdown
-assert.equal(ALL_QUESTIONS.length, 370, `Expected 370 total questions, got ${ALL_QUESTIONS.length}`);
+assert.equal(ALL_QUESTIONS.length, 430, `Expected 430 total questions, got ${ALL_QUESTIONS.length}`);
 assert.equal(getQuestionsByPack('paket-1').length, 250, 'Paket 1 must contain 250 questions');
-assert.equal(getQuestionsByPack('paket-2').length, 120, 'Paket 2 must contain 120 questions');
+assert.equal(getQuestionsByPack('paket-2').length, 180, 'Paket 2 must contain 180 questions');
 
 const bySubtest = { verbal: 0, numerik: 0, penalaran: 0 };
 const byPackSubtest = {
@@ -69,14 +69,14 @@ for (const q of ALL_QUESTIONS) {
 }
 
 assert.deepEqual(byPackSubtest['paket-1'], { verbal: 90, numerik: 100, penalaran: 60 }, 'Paket 1 breakdown mismatch');
-assert.deepEqual(byPackSubtest['paket-2'], { verbal: 35, numerik: 50, penalaran: 35 }, 'Paket 2 breakdown mismatch');
-assert.deepEqual(bySubtest, { verbal: 125, numerik: 150, penalaran: 95 }, 'Total subtest counts mismatch');
+assert.deepEqual(byPackSubtest['paket-2'], { verbal: 95, numerik: 50, penalaran: 35 }, 'Paket 2 breakdown mismatch');
+assert.deepEqual(bySubtest, { verbal: 185, numerik: 150, penalaran: 95 }, 'Total subtest counts mismatch');
 
 // Verify all 15 topics exist and have positive counts
 assert.equal(ALL_TOPICS.length, 15, 'Expected 15 topics across 2 packages');
 const expectedTopics = {
-  sinonim: 30,
-  antonim: 30,
+  sinonim: 60,
+  antonim: 60,
   analogi: 30,
   pengelompokan: 20,
   wacana: 15,
@@ -92,6 +92,16 @@ const expectedTopics = {
   gambar: 28,
 };
 assert.deepEqual(byTopic, expectedTopics, 'Topic count distribution mismatch');
+
+// Verify zero duplicate headwords within Sinonim & within Antonim
+for (const topicId of ['sinonim', 'antonim']) {
+  const seenWords = new Set();
+  for (const q of ALL_QUESTIONS.filter((x) => x.topic === topicId)) {
+    const word = q.prompt.split(/[^A-Za-z]/)[0].toUpperCase();
+    assert.ok(!seenWords.has(word), `Duplicate ${topicId} headword detected: ${word} (${q.id})`);
+    seenWords.add(word);
+  }
+}
 
 // 2. Validate TPA 200-800 scoring formulas
 assert.equal(toTpaScale(0, 100), 200);
@@ -149,5 +159,5 @@ for (const file of srcFiles) {
 
 const errataCount = ALL_QUESTIONS.filter((q) => q.errataNote).length;
 console.log(
-  `PASS: 370 soal terverifikasi (${PACKAGES[0].totalQuestions} Paket 1 + ${PACKAGES[1].totalQuestions} Paket 2; ${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran; 15 subtopik), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi tercatat, 0 em dash, skor TPA lolos.`
+  `PASS: 430 soal terverifikasi (${PACKAGES[0].totalQuestions} Paket 1 + ${PACKAGES[1].totalQuestions} Paket 2; ${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran; 60 Sinonim & 60 Antonim unik; 15 subtopik), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi tercatat, 0 em dash, skor TPA lolos.`
 );

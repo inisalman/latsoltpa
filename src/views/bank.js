@@ -58,7 +58,7 @@ export function renderBankView(state) {
           <p class="section-kicker">ARSIP LENGKAP ${ALL_QUESTIONS.length} SOAL + PEMBAHASAN</p>
           <h1 class="section-title">Bank Soal &amp; Pembahasan</h1>
           <p class="section-desc">
-            Pelajari seluruh soal Paket 1 (250 soal) dan Paket 2 (120 soal lanjutan) lengkap dengan pembahasan serta catatan verifikasi tanpa batas waktu.
+            Pelajari seluruh soal Paket 1 (250 soal) dan Paket 2 (180 soal lanjutan) lengkap dengan pembahasan serta catatan verifikasi tanpa batas waktu.
           </p>
         </div>
 
