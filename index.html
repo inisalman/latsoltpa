@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TPA OTO BAPPENAS | Simulasi Interaktif &amp; Analisis Jawaban</title>
+  <meta name="description" content="Latihan interaktif 250 soal Simulasi TPA OTO BAPPENAS (Verbal, Numerik, Penalaran) lengkap dengan timer ujian, pembahasan, dan analisis diagnostik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/app.css">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('tpa_bappenas_prefs_v1');
+        if (raw) {
+          var prefs = JSON.parse(raw);
+          if (prefs && (prefs.theme === 'dark' || prefs.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', prefs.theme);
+          }
+          if (prefs && prefs.fontSize === 'large') {
+            document.documentElement.setAttribute('data-font', 'large');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+  <div id="app">
+    <div class="boot-state" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="hex-stamp" aria-hidden="true">TPA</div>
+        <p class="boot-title">Memuat 250 soal Simulasi TPA OTO BAPPENAS...</p>
+        <p class="boot-sub">Menyiapkan bank soal Verbal, Numerik, Penalaran, dan mesin analisis.</p>
+      </div>
+    </div>
+  </div>
+  <div id="modal-root" aria-live="assertive"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

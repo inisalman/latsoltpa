@@ -1,0 +1,10 @@
+{
+  "name": "tpa-oto-bappenas-tryout",
+  "version": "1.0.0",
+  "description": "Latihan interaktif dan analisis jawaban Simulasi TPA OTO BAPPENAS (250 soal + pembahasan)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/validate-data.mjs"
+  }
+}
