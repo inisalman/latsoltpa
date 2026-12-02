@@ -1459,6 +1459,43 @@ button {
   font-weight: 700;
 }
 
+.pq-table {
+  width: 100%;
+  max-width: 480px;
+}
+
+.pq-table td {
+  width: 50%;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ds-list {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4) var(--space-3) 34px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+}
+
+.ds-list li {
+  margin-bottom: 6px;
+}
+
+.ds-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
 /* SVG Diagrams */
 .diagram-box {
   margin: var(--space-4) 0;

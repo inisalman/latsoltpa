@@ -253,7 +253,7 @@ export function computeSessionAnalysis(session) {
   if (recommendations.length === 0) {
     recommendations.push({
       title: 'Performa solid di seluruh subtopik sesi ini',
-      detail: `Anda meraih akurasi ${accuracy}% dengan estimasi skor ${overallScaleScore}. Tantang diri Anda dengan paket simulasi penuh 250 soal berbatas waktu.`,
+      detail: `Anda meraih akurasi ${accuracy}% dengan estimasi skor ${overallScaleScore}. Tantang diri Anda dengan paket simulasi penuh berbatas waktu.`,
       actionLabel: 'Mulai Simulasi Penuh',
       actionType: 'full-sim',
     });
@@ -287,7 +287,9 @@ export function computeSessionAnalysis(session) {
   };
 }
 
-export function computeCumulativeProfile(history) {
+export function computeCumulativeProfile(history, packId = 'all') {
+  const packFilter = (q) => Boolean(q) && (packId === 'all' || q.pack === packId);
+
   if (!history || history.length === 0) {
     return {
       hasData: false,
@@ -295,6 +297,7 @@ export function computeCumulativeProfile(history) {
       latestScore: null,
       bestScore: null,
       totalAnswered: 0,
+      uniqueAttempted: 0,
       subtestMastery: SUBTESTS.map((s) => ({
         ...s,
         attempted: 0,
@@ -320,7 +323,7 @@ export function computeCumulativeProfile(history) {
     const answers = s.answers || {};
     for (const qId of s.questionIds || []) {
       const q = QUESTION_MAP[qId];
-      if (!q) continue;
+      if (!packFilter(q)) continue;
       if (answers[qId]) {
         totalAnswered++;
         latestByQuestion[qId] = answers[qId] === q.answer;

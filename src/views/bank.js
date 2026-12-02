@@ -1,4 +1,12 @@
-import { ALL_QUESTIONS, SUBTESTS, ALL_TOPICS, TOPIC_MAP } from '../data/index.js';
+import {
+  ALL_QUESTIONS,
+  PACKAGES,
+  SUBTESTS,
+  ALL_TOPICS,
+  TOPIC_MAP,
+  getQuestionsByPack,
+  getTopicCountsForPack,
+} from '../data/index.js';
 import { icon, renderDiagram } from '../components/diagrams.js';
 import {
   esc,
@@ -13,9 +21,12 @@ const PAGE_SIZE = 15;
 
 export function renderBankView(state) {
   const b = state.bank;
+  const packId = b.pack || 'all';
   const query = (b.search || '').trim().toLowerCase();
+  const baseList = getQuestionsByPack(packId);
+  const topicCounts = getTopicCountsForPack(packId);
 
-  const filtered = ALL_QUESTIONS.filter((q) => {
+  const filtered = baseList.filter((q) => {
     if (b.subtest !== 'all' && q.subtest !== b.subtest) return false;
     if (b.topic !== 'all' && q.topic !== b.topic) return false;
     if (b.onlyErrata && !q.errataNote) return false;
@@ -29,8 +40,9 @@ export function renderBankView(state) {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.max(1, Math.min(b.page || 1, totalPages));
   const slice = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const topicsForSelect =
-    b.subtest === 'all' ? ALL_TOPICS : ALL_TOPICS.filter((t) => t.subtest === b.subtest);
+  const topicsForSelect = (b.subtest === 'all' ? ALL_TOPICS : ALL_TOPICS.filter((t) => t.subtest === b.subtest))
+    .filter((t) => (topicCounts[t.id] || 0) > 0)
+    .map((t) => ({ ...t, count: topicCounts[t.id] }));
 
   return `
     ${renderTopbar({
@@ -43,10 +55,10 @@ export function renderBankView(state) {
     <main id="main-content" class="container page-main">
       <div class="section-header">
         <div>
-          <p class="section-kicker">ARSIP LENGKAP 250 SOAL + PEMBAHASAN</p>
-          <h1 class="section-title">Bank Soal &amp; Pembahasan PDF</h1>
+          <p class="section-kicker">ARSIP LENGKAP ${ALL_QUESTIONS.length} SOAL + PEMBAHASAN</p>
+          <h1 class="section-title">Bank Soal &amp; Pembahasan</h1>
           <p class="section-desc">
-            Pelajari seluruh soal beserta pembahasan dan 17 catatan verifikasi kunci cetak PDF secara langsung tanpa timer.
+            Pelajari seluruh soal Paket 1 (250 soal) dan Paket 2 (120 soal lanjutan) lengkap dengan pembahasan serta catatan verifikasi tanpa batas waktu.
           </p>
         </div>
 
@@ -55,23 +67,37 @@ export function renderBankView(state) {
         </button>
       </div>
 
-      <div class="panel panel-tight" style="margin-bottom: 24px;">
+      <div class="panel panel-tight" style="margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="filter-tabs" style="margin-bottom: 0;" role="group" aria-label="Filter paket bank soal">
+          <button type="button" class="chip-tab" data-action="bank-pack" data-pack="all" aria-pressed="${packId === 'all' ? 'true' : 'false'}">
+            Semua Paket (${ALL_QUESTIONS.length})
+          </button>
+          ${PACKAGES.map(
+            (p) => `
+              <button type="button" class="chip-tab" data-action="bank-pack" data-pack="${p.id}" aria-pressed="${packId === p.id ? 'true' : 'false'}">
+                ${esc(p.shortLabel)} (${p.totalQuestions})
+              </button>
+            `
+          ).join('')}
+        </div>
+
         <div class="review-controls" style="margin-bottom: 0;">
           <div class="filter-tabs" style="margin-bottom: 0;" role="group" aria-label="Filter subtes bank soal">
             <button type="button" class="chip-tab" data-action="bank-subtest" data-subtest="all" aria-pressed="${b.subtest === 'all' ? 'true' : 'false'}">
-              Semua (250)
+              Semua (${baseList.length})
             </button>
-            ${SUBTESTS.map(
-              (s) => `
+            ${SUBTESTS.map((s) => {
+              const cnt = baseList.filter((q) => q.subtest === s.id).length;
+              return `
                 <button type="button" class="chip-tab" data-action="bank-subtest" data-subtest="${s.id}" aria-pressed="${b.subtest === s.id ? 'true' : 'false'}">
-                  ${esc(s.shortTitle)} (${s.totalQuestions})
+                  ${esc(s.shortTitle)} (${cnt})
                 </button>
-              `
-            ).join('')}
+              `;
+            }).join('')}
           </div>
 
           <label class="sr-only" for="bank-topic-select">Pilih subtopik</label>
-          <select id="bank-topic-select" class="select-input" style="width: auto; min-width: 190px;" data-action="bank-topic">
+          <select id="bank-topic-select" class="select-input" style="width: auto; min-width: 200px;" data-action="bank-topic">
             <option value="all" ${b.topic === 'all' ? 'selected' : ''}>Semua Subtopik</option>
             ${topicsForSelect
               .map(
@@ -82,7 +108,7 @@ export function renderBankView(state) {
 
           <label class="check-item" style="border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 0 12px; min-height: 44px; background: var(--surface);">
             <input type="checkbox" ${b.onlyErrata ? 'checked' : ''} data-action="bank-errata-toggle">
-            <span>Catatan Koreksi PDF saja (17)</span>
+            <span>Catatan Koreksi PDF (17)</span>
           </label>
 
           <label class="sr-only" for="bank-search">Cari soal</label>
@@ -99,7 +125,7 @@ export function renderBankView(state) {
           ? `
             <div class="empty-state">
               <h2 class="empty-state-title">Tidak ditemukan soal yang sesuai</h2>
-              <p class="empty-state-body">Coba hapus kata kunci pencarian atau pilih subtes lainnya.</p>
+              <p class="empty-state-body">Coba hapus kata kunci pencarian atau pilih paket dan subtes lainnya.</p>
               <button type="button" class="btn btn-secondary" data-action="bank-reset">Reset Pencarian</button>
             </div>
           `
@@ -113,8 +139,7 @@ export function renderBankView(state) {
                     <div class="question-meta-bar">
                       <div class="q-breadcrumbs">
                         <span class="status-tag tag-cobalt">${esc(q.id)}</span>
-                        <span class="status-tag tag-neutral">${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
-                        <span class="topic-sub">No. ${q.number} PDF</span>
+                        <span class="status-tag tag-neutral">${q.pack === 'paket-2' ? 'Paket 2' : 'Paket 1'} &middot; ${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
                         ${q.errataNote ? `<span class="status-tag tag-flag">${icon('info', 13)} Catatan Verifikasi</span>` : ''}
                       </div>
                       <button type="button" class="btn btn-secondary btn-sm" data-action="bank-toggle-one" data-qid="${esc(q.id)}" aria-expanded="${revealed ? 'true' : 'false'}">

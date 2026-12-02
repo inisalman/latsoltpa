@@ -1,24 +1,44 @@
-import { SUBTESTS, ALL_TOPICS, FULL_EXAM_CONFIG } from '../data/index.js';
+import {
+  PACKAGES,
+  PACKAGE_MAP,
+  SUBTESTS,
+  ALL_TOPICS,
+  FULL_EXAM_CONFIG,
+  getQuestionsByPack,
+  getQuestionsBySubtest,
+  getTopicCountsForPack,
+} from '../data/index.js';
 import { computeCumulativeProfile, formatDuration, getReadinessBand } from '../engine/scoring.js';
 import { renderScoreGauge, renderHistoryTrendChart } from '../components/charts.js';
 import { icon } from '../components/diagrams.js';
 import { esc, formatDateId, renderTopbar, renderFooter } from './shared.js';
 
 export function renderDashboardView(state) {
-  const profile = computeCumulativeProfile(state.history);
+  const packId = state.activePack || 'all';
+  const activePackMeta = packId === 'all' ? null : PACKAGE_MAP[packId];
+  const packQuestions = getQuestionsByPack(packId);
+  const packTotal = packQuestions.length;
+  const packDuration = activePackMeta ? activePackMeta.durationMinutes : FULL_EXAM_CONFIG.durationMinutes;
+
+  const profile = computeCumulativeProfile(state.history, packId);
   const target = state.prefs.targetScore || 550;
   const band = profile.latestScore !== null ? getReadinessBand(profile.latestScore) : null;
+  const topicCounts = getTopicCountsForPack(packId);
+
+  const topicsInPack = ALL_TOPICS.filter((t) => (topicCounts[t.id] || 0) > 0).map((t) => ({
+    ...t,
+    count: topicCounts[t.id],
+  }));
 
   const filteredTopics =
     state.dashboardTopicFilter === 'all'
-      ? ALL_TOPICS
-      : ALL_TOPICS.filter((t) => t.subtest === state.dashboardTopicFilter);
+      ? topicsInPack
+      : topicsInPack.filter((t) => t.subtest === state.dashboardTopicFilter);
 
   const selectedTopicSet = new Set(state.builder.topics);
-  const availableInBuilder = ALL_TOPICS.filter((t) => selectedTopicSet.has(t.id)).reduce(
-    (sum, t) => sum + t.count,
-    0
-  );
+  const availableInBuilder = topicsInPack
+    .filter((t) => selectedTopicSet.has(t.id))
+    .reduce((sum, t) => sum + t.count, 0);
   const plannedCount =
     state.builder.limit === 'all'
       ? availableInBuilder
@@ -56,6 +76,18 @@ export function renderDashboardView(state) {
     `
     : '';
 
+  const subtestBandData = profile.subtestMastery.map((sub) => {
+    const qCount = getQuestionsBySubtest(sub.id, packId).length;
+    const duration = activePackMeta
+      ? activePackMeta.subtestDurations[sub.id]
+      : PACKAGES.reduce((sum, p) => sum + p.subtestDurations[sub.id], 0);
+    return { ...sub, packQuestionsCount: qCount, packDuration: duration };
+  });
+
+  const simCtaLabel = activePackMeta
+    ? `Mulai Simulasi ${activePackMeta.shortLabel} (${packTotal} Soal, ${packDuration} Menit)`
+    : `Mulai Simulasi Gabungan (${packTotal} Soal, ${packDuration} Menit)`;
+
   return `
     ${renderTopbar({
       view: 'dashboard',
@@ -68,14 +100,32 @@ export function renderDashboardView(state) {
       ${errorBanner}
       ${resumeBanner}
 
+      <!-- Package Switcher -->
+      <div class="pack-bar" role="group" aria-label="Pilih paket soal">
+        <button type="button" class="chip-tab" data-action="select-pack" data-pack="all" aria-pressed="${packId === 'all' ? 'true' : 'false'}">
+          Semua Paket (370 Soal)
+        </button>
+        ${PACKAGES.map(
+          (p) => `
+            <button type="button" class="chip-tab" data-action="select-pack" data-pack="${p.id}" aria-pressed="${packId === p.id ? 'true' : 'false'}">
+              ${esc(p.title)} (${p.totalQuestions})
+            </button>
+          `
+        ).join('')}
+      </div>
+
       <!-- Section 1: Asymmetric Readiness Hero (7:5) -->
       <section class="hero-grid" aria-label="Ringkasan kesiapan dan mulai latihan">
         <div class="focal-panel">
           <div>
-            <p class="section-kicker">BANK SOAL LENGKAP (250 SOAL)</p>
+            <p class="section-kicker">${activePackMeta ? esc(activePackMeta.title.toUpperCase()) : '2 PAKET TERVERIFIKASI (370 SOAL)'}</p>
             <h1 class="hero-headline">Latihan Soal TPA &amp; Analisis Jawaban</h1>
             <p class="hero-lead">
-              Uji kesiapan pada 90 soal Verbal, 100 soal Numerik, dan 60 soal Penalaran dengan pengatur waktu per subtes, pembahasan lengkap, serta pemetaan kelemahan per subtopik.
+              ${
+                activePackMeta
+                  ? esc(activePackMeta.description)
+                  : 'Gabungan Paket 1 (250 soal dasar) dan Paket 2 (120 soal lanjutan: Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan).'
+              }
             </p>
           </div>
 
@@ -97,8 +147,8 @@ export function renderDashboardView(state) {
                         <span class="mini-stat-val">${profile.bestScore}</span>
                       </div>
                       <div class="mini-stat">
-                        <span class="mini-stat-label">Cakupan Soal</span>
-                        <span class="mini-stat-val">${profile.uniqueAttempted}/250</span>
+                        <span class="mini-stat-label">Cakupan Paket</span>
+                        <span class="mini-stat-val">${profile.uniqueAttempted}/${packTotal}</span>
                       </div>
                     </div>
                     <p class="section-desc" style="margin-bottom: 12px;">
@@ -123,7 +173,7 @@ export function renderDashboardView(state) {
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-accent" data-action="start-full-sim">
-              Mulai Simulasi Penuh (${FULL_EXAM_CONFIG.totalQuestions} Soal, ${FULL_EXAM_CONFIG.durationMinutes} Menit)
+              ${simCtaLabel}
             </button>
             <a href="#perakit-latihan" class="btn btn-secondary">
               ${icon('sliders', 16)} Susun Latihan Kustom
@@ -132,7 +182,7 @@ export function renderDashboardView(state) {
         </div>
 
         <div class="subtest-stack" aria-label="Daftar 3 subtes Latihan Soal TPA">
-          ${profile.subtestMastery
+          ${subtestBandData
             .map((sub) => {
               const pct = sub.accuracy ?? 0;
               const fillClass =
@@ -150,7 +200,7 @@ export function renderDashboardView(state) {
                       <span class="hex-stamp hex-stamp-sm" aria-hidden="true">${sub.indexLabel}</span>
                       <div>
                         <h2 class="subtest-band-title">${esc(sub.title)}</h2>
-                        <div class="subtest-band-meta">${sub.totalQuestions} soal | ${sub.durationMinutes} menit</div>
+                        <div class="subtest-band-meta">${sub.packQuestionsCount} soal | ${sub.packDuration} menit</div>
                       </div>
                     </div>
                     <span class="subtest-score-chip">
@@ -168,7 +218,7 @@ export function renderDashboardView(state) {
                   </div>
                   <div class="subtest-band-actions">
                     <button type="button" class="btn btn-primary btn-sm" data-action="start-subtest" data-subtest="${sub.id}" data-mode="simulasi">
-                      Simulasi (${sub.durationMinutes} mnt)
+                      Simulasi (${sub.packDuration} mnt)
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" data-action="start-subtest" data-subtest="${sub.id}" data-mode="latihan">
                       Latihan Bebas
@@ -181,13 +231,13 @@ export function renderDashboardView(state) {
         </div>
       </section>
 
-      <!-- Section 2: 12 Subtopik Explorer + Custom Quiz Builder -->
-      <section id="perakit-latihan" class="section-block" aria-label="Peta 12 subtopik dan perakit latihan">
+      <!-- Section 2: Subtopic Explorer + Custom Quiz Builder -->
+      <section id="perakit-latihan" class="section-block" aria-label="Peta subtopik dan perakit latihan">
         <div class="section-header">
           <div>
             <p class="section-kicker">LATIHAN TERFOKUS PER MATERI</p>
-            <h2 class="section-title">12 Subtopik Soal &amp; Perakit Sesi Kustom</h2>
-            <p class="section-desc">Pilih satu subtopik untuk berlatih langsung, atau gabungkan beberapa materi dengan batas jumlah soal sesuai kebutuhan.</p>
+            <h2 class="section-title">${topicsInPack.length} Subtopik Tersedia &amp; Perakit Sesi Kustom</h2>
+            <p class="section-desc">Pilih satu subtopik untuk berlatih langsung, atau gabungkan beberapa materi pada ${activePackMeta ? esc(activePackMeta.shortLabel) : 'semua paket'} sesuai kebutuhan.</p>
           </div>
         </div>
 
@@ -195,15 +245,16 @@ export function renderDashboardView(state) {
           <div class="panel">
             <div class="filter-tabs" role="group" aria-label="Filter subtes">
               <button type="button" class="chip-tab" data-action="filter-dashboard-topics" data-filter="all" aria-pressed="${state.dashboardTopicFilter === 'all' ? 'true' : 'false'}">
-                Semua (12)
+                Semua (${topicsInPack.length})
               </button>
-              ${SUBTESTS.map(
-                (s) => `
+              ${SUBTESTS.map((s) => {
+                const count = topicsInPack.filter((t) => t.subtest === s.id).length;
+                return `
                   <button type="button" class="chip-tab" data-action="filter-dashboard-topics" data-filter="${s.id}" aria-pressed="${state.dashboardTopicFilter === s.id ? 'true' : 'false'}">
-                    ${esc(s.shortTitle)} (${s.topics.length})
+                    ${esc(s.shortTitle)} (${count})
                   </button>
-                `
-              ).join('')}
+                `;
+              }).join('')}
             </div>
 
             <div class="topic-list">
@@ -213,11 +264,15 @@ export function renderDashboardView(state) {
                   const acc = m ? m.accuracy : null;
                   const fillClass =
                     acc === null ? '' : acc >= 75 ? 'progress-fill-emerald' : acc < 50 ? 'progress-fill-accent' : '';
+                  const isNewTopic = ['kuantitatif-pq', 'kecukupan-data', 'interpretasi-data'].includes(t.id);
                   return `
                     <div class="topic-row">
                       <div>
-                        <div class="topic-name">${esc(t.label)}</div>
-                        <div class="topic-sub">${esc(t.subtestShort)} | No. ${t.range} (${t.count} soal)</div>
+                        <div class="topic-name">
+                          ${esc(t.label)}
+                          ${isNewTopic ? '<span class="status-tag tag-cobalt" style="margin-left: 6px; padding: 2px 6px; font-size: 0.7rem;">Paket 2</span>' : ''}
+                        </div>
+                        <div class="topic-sub">${esc(t.subtestShort)} | ${t.count} soal</div>
                       </div>
                       <div class="topic-meter">
                         <div class="topic-meter-label">
@@ -257,21 +312,23 @@ export function renderDashboardView(state) {
 
               <div>
                 <div class="inline-controls">
-                  <span class="field-label" style="margin-bottom: 0;">2. Pilih Subtopik (${state.builder.topics.length}/12)</span>
+                  <span class="field-label" style="margin-bottom: 0;">2. Pilih Subtopik (${topicsInPack.filter((t) => selectedTopicSet.has(t.id)).length}/${topicsInPack.length})</span>
                   <div>
                     <button type="button" class="text-link-btn" data-action="builder-select-all">Pilih semua</button>
                     <button type="button" class="text-link-btn" data-action="builder-clear-all" style="margin-left: 8px;">Kosongkan</button>
                   </div>
                 </div>
                 <div class="topic-check-grid" role="group" aria-label="Daftar pilihan subtopik">
-                  ${ALL_TOPICS.map(
-                    (t) => `
-                      <label class="check-item">
-                        <input type="checkbox" value="${t.id}" ${selectedTopicSet.has(t.id) ? 'checked' : ''} data-action="builder-toggle-topic">
-                        <span>${esc(t.label)} (${t.count})</span>
-                      </label>
-                    `
-                  ).join('')}
+                  ${topicsInPack
+                    .map(
+                      (t) => `
+                        <label class="check-item">
+                          <input type="checkbox" value="${t.id}" ${selectedTopicSet.has(t.id) ? 'checked' : ''} data-action="builder-toggle-topic">
+                          <span>${esc(t.label)} (${t.count})</span>
+                        </label>
+                      `
+                    )
+                    .join('')}
                 </div>
               </div>
 

@@ -1,11 +1,15 @@
 import {
   ALL_QUESTIONS,
   ALL_TOPICS,
+  PACKAGES,
+  PACKAGE_MAP,
   SUBTEST_MAP,
   TOPIC_MAP,
   FULL_EXAM_CONFIG,
+  getQuestionsByPack,
   getQuestionsBySubtest,
   getQuestionsByTopics,
+  getTopicCountsForPack,
 } from './data/index.js';
 import { computeSessionAnalysis, formatDuration } from './engine/scoring.js';
 import {
@@ -45,10 +49,11 @@ const state = {
   mobileMenuOpen: false,
 
   // Dashboard state
+  activePack: 'all', // 'all' | 'paket-1' | 'paket-2'
   dashboardTopicFilter: 'all',
   builder: {
     mode: 'latihan',
-    topics: ['sinonim', 'deret', 'logis'],
+    topics: ['sinonim', 'kuantitatif-pq', 'kecukupan-data', 'logis'],
     limit: '20',
     shuffle: true,
   },
@@ -70,6 +75,7 @@ const state = {
 
   // Bank state
   bank: {
+    pack: 'all',
     subtest: 'all',
     topic: 'all',
     onlyErrata: false,
@@ -347,25 +353,52 @@ function handleAction(action, target, event) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       break;
 
-    case 'start-full-sim':
+    case 'select-pack': {
+      const nextPack = target.dataset.pack || 'all';
+      state.activePack = nextPack;
+      const counts = getTopicCountsForPack(nextPack);
+      const validSelected = state.builder.topics.filter((id) => (counts[id] || 0) > 0);
+      if (validSelected.length === 0) {
+        state.builder.topics = Object.keys(counts).slice(0, 3);
+      } else {
+        state.builder.topics = validSelected;
+      }
+      state.builderError = null;
+      render();
+      break;
+    }
+
+    case 'start-full-sim': {
+      const packId = state.activePack || 'all';
+      const meta = packId === 'all' ? null : PACKAGE_MAP[packId];
+      const qs = getQuestionsByPack(packId);
       createSession({
-        title: 'Simulasi Penuh Latihan Soal TPA (250 Soal)',
+        title: meta
+          ? `Simulasi ${meta.title} (${qs.length} Soal)`
+          : `Simulasi Gabungan Latihan Soal TPA (${qs.length} Soal)`,
         mode: 'simulasi',
-        questions: ALL_QUESTIONS,
-        durationMinutes: FULL_EXAM_CONFIG.durationMinutes,
+        questions: qs,
+        durationMinutes: meta ? meta.durationMinutes : FULL_EXAM_CONFIG.durationMinutes,
       });
       break;
+    }
 
     case 'start-subtest': {
       const subId = target.dataset.subtest;
       const mode = target.dataset.mode || 'latihan';
       const meta = SUBTEST_MAP[subId];
       if (!meta) break;
+      const packId = state.activePack || 'all';
+      const packMeta = packId === 'all' ? null : PACKAGE_MAP[packId];
+      const qs = getQuestionsBySubtest(subId, packId);
+      const dur = packMeta
+        ? packMeta.subtestDurations[subId]
+        : PACKAGES.reduce((sum, p) => sum + p.subtestDurations[subId], 0);
       createSession({
-        title: `${mode === 'simulasi' ? 'Simulasi' : 'Latihan'} ${meta.title}`,
+        title: `${mode === 'simulasi' ? 'Simulasi' : 'Latihan'} ${meta.title}${packMeta ? ` (${packMeta.shortLabel})` : ''}`,
         mode,
-        questions: getQuestionsBySubtest(subId),
-        durationMinutes: meta.durationMinutes,
+        questions: qs,
+        durationMinutes: dur,
       });
       break;
     }
@@ -374,19 +407,23 @@ function handleAction(action, target, event) {
       const topicId = target.dataset.topic;
       const meta = TOPIC_MAP[topicId];
       if (!meta) break;
+      const packId = state.activePack || 'all';
+      const packMeta = packId === 'all' ? null : PACKAGE_MAP[packId];
+      const qs = getQuestionsByTopics([topicId], { packId });
       createSession({
-        title: `Latihan ${meta.label}`,
+        title: `Latihan ${meta.label}${packMeta ? ` (${packMeta.shortLabel})` : ''}`,
         mode: 'latihan',
-        questions: getQuestionsByTopics([topicId]),
-        durationMinutes: Math.ceil(meta.count * 0.9),
+        questions: qs,
+        durationMinutes: Math.ceil(qs.length * 0.9),
       });
       break;
     }
 
     case 'start-quick-sample': {
+      const packId = state.activePack || 'all';
       const qs = getQuestionsByTopics(
         ALL_TOPICS.map((t) => t.id),
-        { shuffle: true, limit: 15 }
+        { packId, shuffle: true, limit: 15 }
       );
       createSession({
         title: 'Latihan Cepat 15 Soal Campuran',
@@ -426,11 +463,13 @@ function handleAction(action, target, event) {
       render();
       break;
 
-    case 'builder-select-all':
-      state.builder.topics = ALL_TOPICS.map((t) => t.id);
+    case 'builder-select-all': {
+      const counts = getTopicCountsForPack(state.activePack || 'all');
+      state.builder.topics = Object.keys(counts);
       state.builderError = null;
       render();
       break;
+    }
 
     case 'builder-clear-all':
       state.builder.topics = [];
@@ -647,16 +686,17 @@ function handleAction(action, target, event) {
       if (type === 'topic' && target.dataset.topic) {
         const tMeta = TOPIC_MAP[target.dataset.topic];
         if (tMeta) {
+          const qs = getQuestionsByTopics([tMeta.id]);
           createSession({
             title: `Latihan Perbaikan: ${tMeta.label}`,
             mode: 'latihan',
-            questions: getQuestionsByTopics([tMeta.id]),
-            durationMinutes: Math.ceil(tMeta.count * 0.9),
+            questions: qs,
+            durationMinutes: Math.ceil(qs.length * 0.9),
           });
         }
       } else if (type === 'full-sim') {
         createSession({
-          title: 'Simulasi Penuh Latihan Soal TPA (250 Soal)',
+          title: `Simulasi Gabungan Latihan Soal TPA (${ALL_QUESTIONS.length} Soal)`,
           mode: 'simulasi',
           questions: ALL_QUESTIONS,
           durationMinutes: FULL_EXAM_CONFIG.durationMinutes,
@@ -701,6 +741,13 @@ function handleAction(action, target, event) {
       break;
 
     // Bank Pembahasan controls
+    case 'bank-pack':
+      state.bank.pack = target.dataset.pack || 'all';
+      state.bank.topic = 'all';
+      state.bank.page = 1;
+      render();
+      break;
+
     case 'bank-toggle-reveal':
       state.bank.revealAll = !state.bank.revealAll;
       render();
@@ -733,6 +780,7 @@ function handleAction(action, target, event) {
     case 'bank-reset':
       state.bank = {
         ...state.bank,
+        pack: 'all',
         subtest: 'all',
         topic: 'all',
         onlyErrata: false,
@@ -856,7 +904,10 @@ document.addEventListener('submit', (e) => {
     return;
   }
   const limit = state.builder.limit === 'all' ? null : Number(state.builder.limit);
+  const packId = state.activePack || 'all';
+  const packMeta = packId === 'all' ? null : PACKAGE_MAP[packId];
   const questions = getQuestionsByTopics(state.builder.topics, {
+    packId,
     shuffle: state.builder.shuffle,
     limit,
   });
@@ -871,7 +922,7 @@ document.addEventListener('submit', (e) => {
       ? TOPIC_MAP[state.builder.topics[0]].label
       : `${state.builder.topics.length} Subtopik Pilihan`;
   createSession({
-    title: `${state.builder.mode === 'simulasi' ? 'Simulasi' : 'Latihan'} Kustom: ${label}`,
+    title: `${state.builder.mode === 'simulasi' ? 'Simulasi' : 'Latihan'} Kustom: ${label}${packMeta ? ` (${packMeta.shortLabel})` : ''}`,
     mode: state.builder.mode,
     questions,
     durationMinutes: Math.max(5, Math.ceil(questions.length * 0.9)),

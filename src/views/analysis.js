@@ -339,7 +339,7 @@ export function renderAnalysisView(state) {
                         <div class="q-breadcrumbs">
                           ${statusBadge}
                           <span class="status-tag tag-cobalt">${esc(q.id)}</span>
-                          <span class="status-tag tag-neutral">${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
+                          <span class="status-tag tag-neutral">${q.pack === 'paket-2' ? 'Paket 2' : 'Paket 1'} &middot; ${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
                           ${it.isFlagged ? `<span class="status-tag tag-flag">${icon('flag', 13)} Ragu-ragu</span>` : ''}
                         </div>
                         <span class="topic-sub">${icon('clock', 14)} ${formatShortSeconds(it.timeSec)}</span>

@@ -1,18 +1,43 @@
+export const PACKAGES = [
+  {
+    id: 'paket-1',
+    shortLabel: 'Paket 1',
+    title: 'Paket 1: Simulasi Dasar',
+    subtitle: '250 soal (90 Verbal, 100 Numerik, 60 Penalaran)',
+    totalQuestions: 250,
+    durationMinutes: 230,
+    subtestDurations: { verbal: 90, numerik: 90, penalaran: 50 },
+    description: 'Paket inti lengkap dari buku simulasi dasar mencakup 12 subtopik klasik.',
+  },
+  {
+    id: 'paket-2',
+    shortLabel: 'Paket 2',
+    title: 'Paket 2: TPA Lanjutan & Skolastik',
+    subtitle: '120 soal (35 Verbal, 50 Numerik, 35 Penalaran)',
+    totalQuestions: 120,
+    durationMinutes: 105,
+    subtestDurations: { verbal: 30, numerik: 45, penalaran: 30 },
+    description: 'Paket pengayaan terverifikasi dengan tipe soal modern: Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan.',
+  },
+];
+
+export const PACKAGE_MAP = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
+
 export const SUBTESTS = [
   {
     id: 'verbal',
     indexLabel: '01',
     title: 'Tes Kemampuan Verbal',
     shortTitle: 'Verbal',
-    totalQuestions: 90,
+    totalQuestions: 125,
     durationMinutes: 90,
-    description: 'Mengukur perbendaharaan kata, relasi konsep, klasifikasi istilah, dan pemahaman wacana.',
+    description: 'Mengukur perbendaharaan kata akademis, relasi konsep, klasifikasi istilah, dan pemahaman wacana.',
     topics: [
-      { id: 'sinonim', label: 'Sinonim', code: 'A', count: 20, range: '1-20' },
-      { id: 'antonim', label: 'Antonim', code: 'B', count: 20, range: '21-40' },
-      { id: 'analogi', label: 'Analogi', code: 'C', count: 20, range: '41-60' },
-      { id: 'pengelompokan', label: 'Pengelompokan Kata', code: 'D', count: 20, range: '61-80' },
-      { id: 'wacana', label: 'Pemahaman Wacana', code: 'E', count: 10, range: '81-90' },
+      { id: 'sinonim', label: 'Sinonim', code: 'A' },
+      { id: 'antonim', label: 'Antonim', code: 'B' },
+      { id: 'analogi', label: 'Analogi', code: 'C' },
+      { id: 'pengelompokan', label: 'Pengelompokan Kata', code: 'D' },
+      { id: 'wacana', label: 'Pemahaman Wacana', code: 'E' },
     ],
   },
   {
@@ -20,14 +45,17 @@ export const SUBTESTS = [
     indexLabel: '02',
     title: 'Tes Kemampuan Numerik',
     shortTitle: 'Numerik',
-    totalQuestions: 100,
+    totalQuestions: 150,
     durationMinutes: 90,
-    description: 'Mengukur ketajaman pola deret, matriks bilangan, aljabar, aritmetika, dan pemecahan soal cerita.',
+    description: 'Mengukur pola deret, matriks bilangan, aljabar, soal cerita, perbandingan P vs Q, kecukupan data, dan interpretasi grafik.',
     topics: [
-      { id: 'deret', label: 'Deret / Pola Bilangan', code: 'A', count: 20, range: '1-20' },
-      { id: 'berpola', label: 'Matematika Berpola', code: 'B', count: 20, range: '21-40' },
-      { id: 'aritmetika', label: 'Aritmetika & Aljabar', code: 'C', count: 20, range: '41-60' },
-      { id: 'cerita', label: 'Soal Cerita', code: 'D', count: 40, range: '61-100' },
+      { id: 'deret', label: 'Deret / Pola Bilangan', code: 'A' },
+      { id: 'berpola', label: 'Matematika Berpola', code: 'B' },
+      { id: 'aritmetika', label: 'Aritmetika & Aljabar', code: 'C' },
+      { id: 'cerita', label: 'Soal Cerita', code: 'D' },
+      { id: 'kuantitatif-pq', label: 'Perbandingan Kuantitatif (P vs Q)', code: 'E' },
+      { id: 'kecukupan-data', label: 'Kecukupan Data', code: 'F' },
+      { id: 'interpretasi-data', label: 'Interpretasi Tabel & Grafik', code: 'G' },
     ],
   },
   {
@@ -35,13 +63,13 @@ export const SUBTESTS = [
     indexLabel: '03',
     title: 'Tes Kemampuan Penalaran',
     shortTitle: 'Penalaran',
-    totalQuestions: 60,
+    totalQuestions: 95,
     durationMinutes: 50,
-    description: 'Mengukur silogisme logis, deduksi analitis berbasis syarat, dan penalaran spasial/gambar.',
+    description: 'Mengukur silogisme logis, kontraposisi, deduksi analitis berbasis syarat, dan penalaran spasial/gambar.',
     topics: [
-      { id: 'logis', label: 'Penalaran Logis', code: 'A', count: 20, range: '1-20' },
-      { id: 'analitis', label: 'Penalaran Analitis', code: 'B', count: 20, range: '21-40' },
-      { id: 'gambar', label: 'Penalaran Gambar', code: 'C', count: 20, range: '41-60' },
+      { id: 'logis', label: 'Penalaran Logis', code: 'A' },
+      { id: 'analitis', label: 'Penalaran Analitis', code: 'B' },
+      { id: 'gambar', label: 'Penalaran Gambar', code: 'C' },
     ],
   },
 ];
@@ -55,6 +83,6 @@ export const ALL_TOPICS = SUBTESTS.flatMap((s) =>
 export const TOPIC_MAP = Object.fromEntries(ALL_TOPICS.map((t) => [t.id, t]));
 
 export const FULL_EXAM_CONFIG = {
-  totalQuestions: 250,
-  durationMinutes: 230, // 90 + 90 + 50 menit sesuai paket PDF
+  totalQuestions: 370,
+  durationMinutes: 335,
 };
