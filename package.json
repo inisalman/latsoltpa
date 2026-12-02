@@ -1,7 +1,7 @@
 {
   "name": "latihan-soal-tpa",
   "version": "1.0.0",
-  "description": "Latihan Soal TPA interaktif dan analisis jawaban (430 soal, 2 paket + pembahasan)",
+  "description": "Latihan Soal TPA interaktif dan analisis jawaban (600 soal, 3 paket + pembahasan)",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",

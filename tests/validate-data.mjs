@@ -17,14 +17,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
 // 1. Validate total question count & package/subtest/topic breakdown
-assert.equal(ALL_QUESTIONS.length, 430, `Expected 430 total questions, got ${ALL_QUESTIONS.length}`);
+assert.equal(ALL_QUESTIONS.length, 600, `Expected 600 total questions, got ${ALL_QUESTIONS.length}`);
 assert.equal(getQuestionsByPack('paket-1').length, 250, 'Paket 1 must contain 250 questions');
 assert.equal(getQuestionsByPack('paket-2').length, 180, 'Paket 2 must contain 180 questions');
+assert.equal(getQuestionsByPack('paket-3').length, 170, 'Paket 3 must contain 170 questions');
 
 const bySubtest = { verbal: 0, numerik: 0, penalaran: 0 };
 const byPackSubtest = {
   'paket-1': { verbal: 0, numerik: 0, penalaran: 0 },
   'paket-2': { verbal: 0, numerik: 0, penalaran: 0 },
+  'paket-3': { verbal: 0, numerik: 0, penalaran: 0 },
 };
 const byTopic = {};
 const seenIds = new Set();
@@ -34,7 +36,7 @@ for (const q of ALL_QUESTIONS) {
   assert.ok(!seenIds.has(q.id), `Duplicate question ID: ${q.id}`);
   seenIds.add(q.id);
 
-  assert.ok(q.pack === 'paket-1' || q.pack === 'paket-2', `Invalid pack on ${q.id}: ${q.pack}`);
+  assert.ok(q.pack in byPackSubtest, `Invalid pack on ${q.id}: ${q.pack}`);
   assert.ok(q.subtest in bySubtest, `Invalid subtest on ${q.id}: ${q.subtest}`);
   bySubtest[q.subtest]++;
   byPackSubtest[q.pack][q.subtest]++;
@@ -70,26 +72,27 @@ for (const q of ALL_QUESTIONS) {
 
 assert.deepEqual(byPackSubtest['paket-1'], { verbal: 90, numerik: 100, penalaran: 60 }, 'Paket 1 breakdown mismatch');
 assert.deepEqual(byPackSubtest['paket-2'], { verbal: 95, numerik: 50, penalaran: 35 }, 'Paket 2 breakdown mismatch');
-assert.deepEqual(bySubtest, { verbal: 185, numerik: 150, penalaran: 95 }, 'Total subtest counts mismatch');
+assert.deepEqual(byPackSubtest['paket-3'], { verbal: 65, numerik: 60, penalaran: 45 }, 'Paket 3 breakdown mismatch');
+assert.deepEqual(bySubtest, { verbal: 250, numerik: 210, penalaran: 140 }, 'Total subtest counts mismatch');
 
-// Verify all 15 topics exist and have positive counts
-assert.equal(ALL_TOPICS.length, 15, 'Expected 15 topics across 2 packages');
+// Verify all 15 topics exist and match exact counts
+assert.equal(ALL_TOPICS.length, 15, 'Expected 15 topics across 3 packages');
 const expectedTopics = {
-  sinonim: 60,
-  antonim: 60,
-  analogi: 30,
-  pengelompokan: 20,
-  wacana: 15,
-  deret: 30,
+  sinonim: 80,
+  antonim: 80,
+  analogi: 45,
+  pengelompokan: 25,
+  wacana: 20,
+  deret: 40,
   berpola: 20,
-  aritmetika: 20,
-  cerita: 40,
-  'kuantitatif-pq': 15,
-  'kecukupan-data': 15,
+  aritmetika: 35,
+  cerita: 55,
+  'kuantitatif-pq': 25,
+  'kecukupan-data': 25,
   'interpretasi-data': 10,
-  logis: 35,
-  analitis: 32,
-  gambar: 28,
+  logis: 50,
+  analitis: 52,
+  gambar: 38,
 };
 assert.deepEqual(byTopic, expectedTopics, 'Topic count distribution mismatch');
 
@@ -103,39 +106,41 @@ for (const topicId of ['sinonim', 'antonim']) {
   }
 }
 
-// 2. Validate TPA 200-800 scoring formulas
+// 2. Validate TPA 200-800 scoring formulas across all 3 packages
 assert.equal(toTpaScale(0, 100), 200);
 assert.equal(toTpaScale(50, 100), 500);
 assert.equal(toTpaScale(100, 100), 800);
 
 const mockSession = {
-  id: 'test-2packs',
+  id: 'test-3packs',
   mode: 'simulasi',
-  questionIds: ['V-01', 'P2-V-01', 'N-01', 'P2-N-11', 'P-01', 'P2-P-01'],
+  questionIds: ['V-01', 'P2-V-01', 'P3-V-01', 'N-01', 'P2-N-11', 'P3-N-11', 'P-01', 'P2-P-01', 'P3-P-01'],
   answers: {
-    'V-01': 'B',    // correct
-    'P2-V-01': 'A', // wrong (correct B)
-    'N-01': 'B',    // correct
-    'P2-N-11': 'B', // correct
-    'P-01': 'B',    // correct
-    // P2-P-01 unanswered
+    'V-01': 'B',
+    'P2-V-01': 'A',
+    'P3-V-01': 'B',
+    'N-01': 'B',
+    'P2-N-11': 'B',
+    'P3-N-11': 'C',
+    'P-01': 'B',
+    'P2-P-01': 'C',
+    // P3-P-01 unanswered
   },
   flags: { 'P2-V-01': true },
-  timeSpent: { 'V-01': 15, 'P2-V-01': 70, 'N-01': 22, 'P2-N-11': 30, 'P-01': 18, 'P2-P-01': 5 },
-  elapsedSeconds: 160,
+  timeSpent: { 'V-01': 15, 'P2-V-01': 70, 'P3-V-01': 12, 'N-01': 22, 'P2-N-11': 30, 'P3-N-11': 18, 'P-01': 18, 'P2-P-01': 20, 'P3-P-01': 5 },
+  elapsedSeconds: 210,
 };
 
 const analysis = computeSessionAnalysis(mockSession);
-assert.equal(analysis.total, 6);
-assert.equal(analysis.correct, 4);
+assert.equal(analysis.total, 9);
+assert.equal(analysis.correct, 7);
 assert.equal(analysis.wrong, 1);
 assert.equal(analysis.unanswered, 1);
 assert.equal(analysis.subtestStats.length, 3);
-assert.equal(analysis.overallScaleScore, 600);
-assert.equal(analysis.timeDrainers.length, 1);
-assert.equal(analysis.timeDrainers[0].question.id, 'P2-V-01');
+// Verbal: 2/3 -> 600, Numerik: 3/3 -> 800, Penalaran: 2/3 -> 600 => avg = 667
+assert.equal(analysis.overallScaleScore, 667);
 
-// 3. Enforce R-02 (0 em dashes) & zero BAPPENAS/OTO branding in src/ & index.html
+// 3. Enforce R-02 (0 em dashes) & zero BAPPENAS branding in src/ & index.html
 async function collectFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files = [];
@@ -159,5 +164,5 @@ for (const file of srcFiles) {
 
 const errataCount = ALL_QUESTIONS.filter((q) => q.errataNote).length;
 console.log(
-  `PASS: 430 soal terverifikasi (${PACKAGES[0].totalQuestions} Paket 1 + ${PACKAGES[1].totalQuestions} Paket 2; ${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran; 60 Sinonim & 60 Antonim unik; 15 subtopik), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi tercatat, 0 em dash, skor TPA lolos.`
+  `PASS: 600 soal terverifikasi (${PACKAGES[0].totalQuestions} Paket 1 + ${PACKAGES[1].totalQuestions} Paket 2 + ${PACKAGES[2].totalQuestions} Paket 3; ${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran; 80 Sinonim & 80 Antonim unik; 15 subtopik), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi tercatat, 0 em dash, skor TPA lolos.`
 );

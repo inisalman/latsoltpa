@@ -1,11 +1,13 @@
 import { NUMERIK_DIAGRAMS } from './diagrams-numerik.js';
 import { PENALARAN_DIAGRAMS } from './diagrams-penalaran.js';
 import { PAKET2_DIAGRAMS } from './diagrams-paket2.js';
+import { PAKET3_DIAGRAMS } from './diagrams-paket3.js';
 
 const ALL_DIAGRAMS = {
   ...NUMERIK_DIAGRAMS,
   ...PENALARAN_DIAGRAMS,
   ...PAKET2_DIAGRAMS,
+  ...PAKET3_DIAGRAMS,
 };
 
 export function hasDiagram(id) {

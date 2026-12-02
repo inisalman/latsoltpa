@@ -1,7 +1,7 @@
 import { QUESTION_MAP, SUBTEST_MAP, TOPIC_MAP } from '../data/index.js';
 import { formatDuration } from '../engine/scoring.js';
 import { icon, renderDiagram } from '../components/diagrams.js';
-import { esc, renderPassageCard, renderQuestionBody, renderExplanationBlock } from './shared.js';
+import { esc, packShortLabel, renderPassageCard, renderQuestionBody, renderExplanationBlock } from './shared.js';
 
 export function renderExamView(state) {
   const session = state.activeSession;
@@ -97,8 +97,8 @@ export function renderExamView(state) {
           <div class="question-meta-bar">
             <div class="q-breadcrumbs">
               <span class="status-tag tag-cobalt">Soal ${idx + 1} / ${total}</span>
-              <span class="status-tag tag-neutral">${q.pack === 'paket-2' ? 'Paket 2' : 'Paket 1'} &middot; ${esc(subMeta.shortTitle)} &middot; ${esc(topicMeta.label)}</span>
-              <span class="topic-sub">${q.pack === 'paket-2' ? `No. ${q.number} Paket 2` : `Naskah #${q.number}`}</span>
+              <span class="status-tag tag-neutral">${esc(packShortLabel(q.pack))} &middot; ${esc(subMeta.shortTitle)} &middot; ${esc(topicMeta.label)}</span>
+              <span class="topic-sub">${esc(q.id)}</span>
             </div>
 
             <button type="button" class="flag-btn" data-action="toggle-flag" aria-pressed="${isFlagged ? 'true' : 'false'}">

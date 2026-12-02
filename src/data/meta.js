@@ -7,7 +7,7 @@ export const PACKAGES = [
     totalQuestions: 250,
     durationMinutes: 230,
     subtestDurations: { verbal: 90, numerik: 90, penalaran: 50 },
-    description: 'Paket inti lengkap dari buku simulasi dasar mencakup 12 subtopik klasik.',
+    description: 'Paket inti lengkap mencakup 12 subtopik dasar Verbal, Numerik, dan Penalaran.',
   },
   {
     id: 'paket-2',
@@ -17,7 +17,17 @@ export const PACKAGES = [
     totalQuestions: 180,
     durationMinutes: 145,
     subtestDurations: { verbal: 70, numerik: 45, penalaran: 30 },
-    description: 'Paket pengayaan terverifikasi berisi Sinonim & Antonim ekstra, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan.',
+    description: 'Paket pengayaan berisi Sinonim & Antonim ekstra, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan.',
+  },
+  {
+    id: 'paket-3',
+    shortLabel: 'Paket 3',
+    title: 'Paket 3: Intensif & HOTS',
+    subtitle: '170 soal (65 Verbal, 60 Numerik, 45 Penalaran)',
+    totalQuestions: 170,
+    durationMinutes: 145,
+    subtestDurations: { verbal: 50, numerik: 55, penalaran: 40 },
+    description: 'Paket latihan intensif HOTS mencakup aljabar cepat, soal cerita peluang/kecepatan/himpunan, 5 kasus analitis baru, dan 10 soal spasial SVG.',
   },
 ];
 
@@ -29,7 +39,7 @@ export const SUBTESTS = [
     indexLabel: '01',
     title: 'Tes Kemampuan Verbal',
     shortTitle: 'Verbal',
-    totalQuestions: 185,
+    totalQuestions: 250,
     durationMinutes: 90,
     description: 'Mengukur perbendaharaan kata akademis, relasi konsep, klasifikasi istilah, dan pemahaman wacana.',
     topics: [
@@ -45,7 +55,7 @@ export const SUBTESTS = [
     indexLabel: '02',
     title: 'Tes Kemampuan Numerik',
     shortTitle: 'Numerik',
-    totalQuestions: 150,
+    totalQuestions: 210,
     durationMinutes: 90,
     description: 'Mengukur pola deret, matriks bilangan, aljabar, soal cerita, perbandingan P vs Q, kecukupan data, dan interpretasi grafik.',
     topics: [
@@ -63,7 +73,7 @@ export const SUBTESTS = [
     indexLabel: '03',
     title: 'Tes Kemampuan Penalaran',
     shortTitle: 'Penalaran',
-    totalQuestions: 95,
+    totalQuestions: 140,
     durationMinutes: 50,
     description: 'Mengukur silogisme logis, kontraposisi, deduksi analitis berbasis syarat, dan penalaran spasial/gambar.',
     topics: [
@@ -83,6 +93,6 @@ export const ALL_TOPICS = SUBTESTS.flatMap((s) =>
 export const TOPIC_MAP = Object.fromEntries(ALL_TOPICS.map((t) => [t.id, t]));
 
 export const FULL_EXAM_CONFIG = {
-  totalQuestions: 430,
-  durationMinutes: 375,
+  totalQuestions: 600,
+  durationMinutes: 520,
 };

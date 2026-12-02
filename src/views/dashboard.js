@@ -118,13 +118,13 @@ export function renderDashboardView(state) {
       <section class="hero-grid" aria-label="Ringkasan kesiapan dan mulai latihan">
         <div class="focal-panel">
           <div>
-            <p class="section-kicker">${activePackMeta ? esc(activePackMeta.title.toUpperCase()) : `2 PAKET TERVERIFIKASI (${FULL_EXAM_CONFIG.totalQuestions} SOAL)`}</p>
+            <p class="section-kicker">${activePackMeta ? esc(activePackMeta.title.toUpperCase()) : `3 PAKET TERVERIFIKASI (${FULL_EXAM_CONFIG.totalQuestions} SOAL)`}</p>
             <h1 class="hero-headline">Latihan Soal TPA &amp; Analisis Jawaban</h1>
             <p class="hero-lead">
               ${
                 activePackMeta
                   ? esc(activePackMeta.description)
-                  : 'Gabungan Paket 1 (250 soal dasar) dan Paket 2 (180 soal lanjutan: 60 Sinonim & 60 Antonim total, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, dan Logika Lanjutan).'
+                  : 'Gabungan 3 paket lengkap (600 soal): 80 Sinonim & 80 Antonim unik, Perbandingan P vs Q, Kecukupan Data, Interpretasi Grafik, Soal Cerita HOTS, Logika, Analitis, dan 38 soal Spasial SVG.'
               }
             </p>
           </div>
@@ -264,13 +264,11 @@ export function renderDashboardView(state) {
                   const acc = m ? m.accuracy : null;
                   const fillClass =
                     acc === null ? '' : acc >= 75 ? 'progress-fill-emerald' : acc < 50 ? 'progress-fill-accent' : '';
-                  const isNewTopic = ['kuantitatif-pq', 'kecukupan-data', 'interpretasi-data'].includes(t.id);
                   return `
                     <div class="topic-row">
                       <div>
                         <div class="topic-name">
                           ${esc(t.label)}
-                          ${isNewTopic ? '<span class="status-tag tag-cobalt" style="margin-left: 6px; padding: 2px 6px; font-size: 0.7rem;">Paket 2</span>' : ''}
                         </div>
                         <div class="topic-sub">${esc(t.subtestShort)} | ${t.count} soal</div>
                       </div>

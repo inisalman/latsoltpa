@@ -10,6 +10,7 @@ import {
 import { icon, renderDiagram } from '../components/diagrams.js';
 import {
   esc,
+  packShortLabel,
   renderTopbar,
   renderFooter,
   renderPassageCard,
@@ -58,7 +59,7 @@ export function renderBankView(state) {
           <p class="section-kicker">ARSIP LENGKAP ${ALL_QUESTIONS.length} SOAL + PEMBAHASAN</p>
           <h1 class="section-title">Bank Soal &amp; Pembahasan</h1>
           <p class="section-desc">
-            Pelajari seluruh soal Paket 1 (250 soal) dan Paket 2 (180 soal lanjutan) lengkap dengan pembahasan serta catatan verifikasi tanpa batas waktu.
+            Pelajari seluruh 600 soal dari Paket 1 (250), Paket 2 (180), dan Paket 3 (170) lengkap dengan pembahasan tanpa batas waktu.
           </p>
         </div>
 
@@ -139,7 +140,7 @@ export function renderBankView(state) {
                     <div class="question-meta-bar">
                       <div class="q-breadcrumbs">
                         <span class="status-tag tag-cobalt">${esc(q.id)}</span>
-                        <span class="status-tag tag-neutral">${q.pack === 'paket-2' ? 'Paket 2' : 'Paket 1'} &middot; ${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
+                        <span class="status-tag tag-neutral">${esc(packShortLabel(q.pack))} &middot; ${esc(tMeta.subtestShort)} &middot; ${esc(tMeta.label)}</span>
                         ${q.errataNote ? `<span class="status-tag tag-flag">${icon('info', 13)} Catatan Verifikasi</span>` : ''}
                       </div>
                       <button type="button" class="btn btn-secondary btn-sm" data-action="bank-toggle-one" data-qid="${esc(q.id)}" aria-expanded="${revealed ? 'true' : 'false'}">

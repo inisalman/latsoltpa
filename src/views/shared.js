@@ -1,5 +1,9 @@
-import { ALL_PASSAGES } from '../data/index.js';
+import { ALL_PASSAGES, PACKAGE_MAP } from '../data/index.js';
 import { icon, renderDiagram } from '../components/diagrams.js';
+
+export function packShortLabel(packId) {
+  return PACKAGE_MAP[packId]?.shortLabel || 'Paket 1';
+}
 
 export function esc(str) {
   return String(str ?? '')
@@ -33,7 +37,7 @@ export function renderTopbar({ view, historyCount, theme, mobileMenuOpen }) {
           <span class="hex-stamp" aria-hidden="true">TPA</span>
           <span class="brand-text">
             <span class="brand-title">Latihan Soal TPA</span>
-            <span class="brand-sub">430 Soal &middot; 2 Paket Latihan</span>
+            <span class="brand-sub">600 Soal &middot; 3 Paket Latihan</span>
           </span>
         </button>
 
@@ -68,7 +72,7 @@ export function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Latihan Soal TPA: 430 soal terverifikasi (Paket 1 Dasar 250 soal &amp; Paket 2 Lanjutan 180 soal).</span>
+        <span>Latihan Soal TPA: 600 soal terverifikasi (Paket 1: 250, Paket 2: 180, Paket 3: 170 soal).</span>
         <span>Data riwayat dan progres tersimpan lokal di peramban Anda.</span>
       </div>
     </footer>
