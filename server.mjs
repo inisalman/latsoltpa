@@ -50,5 +50,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`TPA OTO BAPPENAS Tryout berjalan di http://${HOST}:${PORT}`);
+  console.log(`Latihan Soal TPA berjalan di http://${HOST}:${PORT}`);
 });

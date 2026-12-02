@@ -29,10 +29,10 @@ export function renderTopbar({ view, historyCount, theme, mobileMenuOpen }) {
   return `
     <header class="topbar">
       <div class="container topbar-inner">
-        <button type="button" class="brand-btn" data-action="go-dashboard" aria-label="Kembali ke Dasbor TPA OTO BAPPENAS">
+        <button type="button" class="brand-btn" data-action="go-dashboard" aria-label="Kembali ke Dasbor Latihan Soal TPA">
           <span class="hex-stamp" aria-hidden="true">TPA</span>
           <span class="brand-text">
-            <span class="brand-title">TPA OTO BAPPENAS</span>
+            <span class="brand-title">Latihan Soal TPA</span>
             <span class="brand-sub">Simulasi &amp; Analisis 250 Soal</span>
           </span>
         </button>
@@ -68,7 +68,7 @@ export function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Sumber materi: Simulasi TPA OTO BAPPENAS (250 soal: 90 Verbal, 100 Numerik, 60 Penalaran).</span>
+        <span>Latihan Soal TPA (250 soal: 90 Verbal, 100 Numerik, 60 Penalaran).</span>
         <span>Data riwayat dan progres tersimpan lokal di peramban Anda.</span>
       </div>
     </footer>

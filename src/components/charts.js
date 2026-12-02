@@ -20,7 +20,7 @@ function describeArc(cx, cy, r, startAngle, endAngle) {
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
-// 1. Semicircular BAPPENAS 200-800 Score Gauge
+// 1. Semicircular TPA 200-800 Score Gauge
 export function renderScoreGauge(score, targetScore = 550) {
   const hasScore = typeof score === 'number';
   const clamped = hasScore ? clamp(score, 200, 800) : 200;
@@ -67,8 +67,8 @@ export function renderScoreGauge(score, targetScore = 550) {
   return `
     <svg class="score-gauge-svg" viewBox="0 0 300 202" role="img" aria-label="${
       hasScore
-        ? `Estimasi skor TPA OTO BAPPENAS ${clamped} dari skala 200 sampai 800 dengan target ${targetClamped}`
-        : `Skala TPA OTO BAPPENAS 200 sampai 800 belum terisi, target ${targetClamped}`
+        ? `Estimasi skor TPA ${clamped} dari skala 200 sampai 800 dengan target ${targetClamped}`
+        : `Skala skor TPA 200 sampai 800 belum terisi, target ${targetClamped}`
     }">
       <path d="${trackPath}" fill="none" stroke="var(--surface-alt)" stroke-width="15" stroke-linecap="butt"/>
       ${
@@ -79,7 +79,7 @@ export function renderScoreGauge(score, targetScore = 550) {
       ${ticks}
       <line x1="${tInner.x.toFixed(1)}" y1="${tInner.y.toFixed(1)}" x2="${tOuter.x.toFixed(1)}" y2="${tOuter.y.toFixed(1)}" stroke="var(--accent)" stroke-width="3"/>
       <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="gauge-score">${hasScore ? clamped : '---'}</text>
-      <text x="${cx}" y="${cy + 20}" text-anchor="middle" class="gauge-caption">${hasScore ? 'Estimasi Skala BAPPENAS' : 'Belum Ada Sesi Selesai'}</text>
+      <text x="${cx}" y="${cy + 20}" text-anchor="middle" class="gauge-caption">${hasScore ? 'Estimasi Skor TPA' : 'Belum Ada Sesi Selesai'}</text>
       <text x="${cx}" y="${cy + 40}" text-anchor="middle" class="gauge-target-note">Garis target: ${targetClamped}</text>
     </svg>
   `;
@@ -187,7 +187,7 @@ export function renderHistoryTrendChart(history, targetScore = 550) {
     .join('');
 
   return `
-    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Grafik tren skor estimasi TPA OTO BAPPENAS dari sesi ke sesi">
+    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Grafik tren skor estimasi TPA dari sesi ke sesi">
       ${yTicks}
       <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${width - padR}" y2="${targetY.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="${width - padR}" y="${(targetY - 6).toFixed(1)}" text-anchor="end" class="chart-target-label">Target ${targetScore}</text>

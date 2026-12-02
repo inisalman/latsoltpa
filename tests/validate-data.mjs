@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ALL_QUESTIONS, ALL_PASSAGES, SUBTESTS, ALL_TOPICS } from '../src/data/index.js';
 import { hasDiagram, renderDiagram } from '../src/components/diagrams.js';
-import { computeSessionAnalysis, toBappenasScale } from '../src/engine/scoring.js';
+import { computeSessionAnalysis, toTpaScale } from '../src/engine/scoring.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -64,10 +64,10 @@ for (const topic of ALL_TOPICS) {
   );
 }
 
-// 2. Validate BAPPENAS scoring formulas
-assert.equal(toBappenasScale(0, 100), 200);
-assert.equal(toBappenasScale(50, 100), 500);
-assert.equal(toBappenasScale(100, 100), 800);
+// 2. Validate TPA 200-800 scoring formulas
+assert.equal(toTpaScale(0, 100), 200);
+assert.equal(toTpaScale(50, 100), 500);
+assert.equal(toTpaScale(100, 100), 800);
 
 const mockSession = {
   id: 'test-1',
@@ -120,5 +120,5 @@ for (const file of srcFiles) {
 
 const errataCount = ALL_QUESTIONS.filter((q) => q.errataNote).length;
 console.log(
-  `PASS: 250 soal terverifikasi (${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi PDF tercatat, 0 em dash, skor BAPPENAS lolos.`
+  `PASS: 250 soal terverifikasi (${bySubtest.verbal} Verbal, ${bySubtest.numerik} Numerik, ${bySubtest.penalaran} Penalaran), seluruh diagram SVG & wacana valid, ${errataCount} catatan verifikasi PDF tercatat, 0 em dash, skor TPA lolos.`
 );

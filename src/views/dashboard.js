@@ -72,8 +72,8 @@ export function renderDashboardView(state) {
       <section class="hero-grid" aria-label="Ringkasan kesiapan dan mulai latihan">
         <div class="focal-panel">
           <div>
-            <p class="section-kicker">SIMULASI RESMI BERBASIS BUKU PAKET (250 SOAL)</p>
-            <h1 class="hero-headline">Latihan Interaktif &amp; Diagnostik TPA OTO BAPPENAS</h1>
+            <p class="section-kicker">BANK SOAL LENGKAP (250 SOAL)</p>
+            <h1 class="hero-headline">Latihan Soal TPA &amp; Analisis Jawaban</h1>
             <p class="hero-lead">
               Uji kesiapan pada 90 soal Verbal, 100 soal Numerik, dan 60 soal Penalaran dengan pengatur waktu per subtes, pembahasan lengkap, serta pemetaan kelemahan per subtopik.
             </p>
@@ -107,7 +107,7 @@ export function renderDashboardView(state) {
                   `
                   : `
                     <p class="section-desc" style="margin-bottom: 12px;">
-                      Skala estimasi BAPPENAS (200 sampai 800) akan terisi otomatis begitu Anda menyelesaikan satu sesi simulasi atau latihan pertama.
+                      Skala estimasi skor TPA (200 sampai 800) akan terisi otomatis begitu Anda menyelesaikan satu sesi simulasi atau latihan pertama.
                     </p>
                   `
               }
@@ -131,7 +131,7 @@ export function renderDashboardView(state) {
           </div>
         </div>
 
-        <div class="subtest-stack" aria-label="Daftar 3 subtes TPA OTO BAPPENAS">
+        <div class="subtest-stack" aria-label="Daftar 3 subtes Latihan Soal TPA">
           ${profile.subtestMastery
             .map((sub) => {
               const pct = sub.accuracy ?? 0;
@@ -339,7 +339,7 @@ export function renderDashboardView(state) {
               <div class="history-layout">
                 <div class="panel">
                   <h3 class="section-title" style="font-size: 1.05rem; margin-bottom: 12px;">
-                    Perkembangan Skor Estimasi BAPPENAS (${Math.min(state.history.length, 12)} sesi terakhir)
+                    Perkembangan Skor Estimasi TPA (${Math.min(state.history.length, 12)} sesi terakhir)
                   </h3>
                   ${renderHistoryTrendChart(state.history, target)}
                 </div>

@@ -28,7 +28,7 @@ export function renderAnalysisView(state) {
         <div class="empty-state">
           <h1 class="empty-state-title">Belum ada hasil analisis untuk ditampilkan</h1>
           <p class="empty-state-body">
-            Selesaikan satu sesi latihan atau simulasi TPA terlebih dahulu agar sistem dapat menghitung estimasi skor skala BAPPENAS, peta subtopik lemah, dan analisis waktu menjawab Anda.
+            Selesaikan satu sesi latihan atau simulasi TPA terlebih dahulu agar sistem dapat menghitung estimasi skor skala TPA (200-800), peta subtopik lemah, dan analisis waktu menjawab Anda.
           </p>
           <div class="hero-cta-row" style="justify-content: center;">
             <button type="button" class="btn btn-primary" data-action="start-quick-sample">
@@ -168,7 +168,7 @@ export function renderAnalysisView(state) {
           <!-- Subtest Scale Comparison -->
           <div>
             <h2 style="margin: 0 0 10px; font-size: 0.95rem; font-weight: 700;">
-              Skala Estimasi per Subtes (Formula linear BAPPENAS: 200 + persentase benar x 600)
+              Skala Estimasi per Subtes (Formula linear TPA: 200 + persentase benar x 600)
             </h2>
             <div class="stat-grid-6">
               ${analysis.subtestStats

@@ -1,6 +1,6 @@
-# Simulasi & Analisis TPA OTO BAPPENAS
+# Latihan Soal TPA
 
-Latihan interaktif berbasis web untuk **250 soal Simulasi TPA OTO BAPPENAS** lengkap dengan pembahasan dan analisis jawaban diagnostik.
+Latihan interaktif berbasis web untuk **250 Latihan Soal TPA** lengkap dengan pembahasan dan analisis jawaban diagnostik.
 
 ## Cakupan Materi
 - **Tes Kemampuan Verbal (90 soal, 90 menit)**: Sinonim, Antonim, Analogi, Pengelompokan Kata, Pemahaman Wacana.
@@ -10,7 +10,7 @@ Latihan interaktif berbasis web untuk **250 soal Simulasi TPA OTO BAPPENAS** len
 ## Fitur Utama
 - **Mode Simulasi Ujian** dengan timer mundur resmi per subtes atau paket penuh 250 soal (230 menit).
 - **Mode Latihan Bebas & Perakit Sesi Kustom** untuk memilih subtopik tertentu, jumlah soal, acak urutan, dan cek pembahasan langsung per soal.
-- **Studio Analisis Jawaban**: estimasi skor skala TPA OTO BAPPENAS (200-800), akurasi per subtopik, distribusi waktu menjawab vs ketepatan, rekomendasi prioritas belajar, dan tombol latih ulang soal salah/kosong.
+- **Studio Analisis Jawaban**: estimasi skor skala TPA (200-800), akurasi per subtopik, distribusi waktu menjawab vs ketepatan, rekomendasi prioritas belajar, dan tombol latih ulang soal salah/kosong.
 - **Bank Pembahasan**: arsip pencarian 250 soal lengkap beserta 17 catatan verifikasi kunci cetak PDF.
 - **Mode Terang & Gelap** dengan penyimpanan progres otomatis di `localStorage` peramban.
 

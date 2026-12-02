@@ -1,6 +1,6 @@
 import { QUESTION_MAP, SUBTEST_MAP, TOPIC_MAP, SUBTESTS } from '../data/index.js';
 
-export function toBappenasScale(correct, total) {
+export function toTpaScale(correct, total) {
   if (!total || total <= 0) return 200;
   return Math.round(200 + (correct / total) * 600);
 }
@@ -169,16 +169,16 @@ export function computeSessionAnalysis(session) {
       return {
         ...s,
         accuracy: s.total > 0 ? Math.round((s.correct / s.total) * 1000) / 10 : 0,
-        scaleScore: toBappenasScale(s.correct, s.total),
+        scaleScore: toTpaScale(s.correct, s.total),
         avgTimeSec: s.total > 0 ? Math.round(s.timeSec / s.total) : 0,
       };
     });
 
-  // Official TPA OTO BAPPENAS combines the 3 subtest scale scores by equal average when all 3 are taken.
+  // Standard TPA scoring combines the 3 subtest scale scores by equal average when all 3 are taken.
   const overallScaleScore =
     subtestStats.length === 3
       ? Math.round(subtestStats.reduce((sum, s) => sum + s.scaleScore, 0) / 3)
-      : toBappenasScale(correct, total);
+      : toTpaScale(correct, total);
 
   const topicStats = Object.values(topicAgg)
     .map((t) => ({
@@ -245,7 +245,7 @@ export function computeSessionAnalysis(session) {
   if (unanswered > 0) {
     recommendations.push({
       title: `${unanswered} soal masih kosong`,
-      detail: 'Pada TPA OTO BAPPENAS tidak ada pengurangan nilai (minus) untuk jawaban salah. Pastikan seluruh nomor terisi sebelum waktu berakhir.',
+      detail: 'Pada simulasi TPA ini tidak ada pengurangan nilai (minus) untuk jawaban salah. Pastikan seluruh nomor terisi sebelum waktu berakhir.',
       actionLabel: 'Lihat soal kosong',
       actionType: 'filter-blank',
     });
@@ -339,7 +339,7 @@ export function computeCumulativeProfile(history) {
       attempted,
       correct,
       accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : null,
-      scaleScore: attempted > 0 ? toBappenasScale(correct, attempted) : null,
+      scaleScore: attempted > 0 ? toTpaScale(correct, attempted) : null,
     };
   });
 

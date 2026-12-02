@@ -1,12 +1,12 @@
-# DESIGN.md: Simulasi & Analisis TPA OTO BAPPENAS
+# DESIGN.md: Latihan Soal TPA
 
 ## Design Read
-Reading this as: interactive TPA OTO BAPPENAS tryout and diagnostic analytics workspace for Indonesian test-takers preparing for graduate admission, scholarship, or civil-service selection, in an expressive dynamic study-dashboard style ("Dasbor Belajar Dinamis"), dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+Reading this as: interactive TPA tryout and diagnostic analytics workspace for Indonesian test-takers preparing for graduate admission, scholarship, or civil-service selection, in an expressive dynamic study-dashboard style ("Dasbor Belajar Dinamis"), dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## Product Identity
-- Product title: **TPA OTO BAPPENAS** (typographic wordmark, subtitle `Simulasi & Analisis`, no fabricated logo mark per R-23).
-- Content source: `Simulasi-TPA-OTO-BAPPENAS.pdf` (250 questions total: 90 Verbal, 100 Numerik, 60 Penalaran, with official explanations and explicit verification notes where source errata exist).
-- Identity motif: Hexagonal index stamp (referencing the geometric cover of the official simulation booklet) paired with crisp score-scale rulers (200 to 800 BAPPENAS scale) and tabular metric numerals.
+- Product title: **Latihan Soal TPA** (typographic wordmark, subtitle `Simulasi & Analisis`, no fabricated logo mark per R-23).
+- Content source: 250 TPA simulation questions (90 Verbal, 100 Numerik, 60 Penalaran, with official explanations and explicit verification notes where source errata exist).
+- Identity motif: Hexagonal index stamp paired with crisp score-scale rulers (200 to 800 TPA scale) and tabular metric numerals.
 
 ## Color System (R-01, R-21, R-25, R-29)
 Active palette capped at 2 core colors + 1 accent + warm neutrals. Supports both Light Mode (default for long reading focus) and Dark Mode (working toggle persisted in `localStorage`). Every pair verified with WCAG 2.1 contrast calculation (>= 4.5:1 text, >= 3.0:1 interactive UI borders).
@@ -38,7 +38,7 @@ Active palette capped at 2 core colors + 1 accent + warm neutrals. Supports both
 
 ## Composition, Radius & Motion (R-05, R-11, R-12, R-19)
 - RHYTHM 3 (varied sections):
-  1. Dashboard top band: asymmetric 7:5 split pairing the focal BAPPENAS 200-800 score gauge and launch control with proportional subtest readiness bands (90 / 100 / 60 questions).
+  1. Dashboard top band: asymmetric 7:5 split pairing the focal TPA 200-800 score gauge and launch control with proportional subtest readiness bands (90 / 100 / 60 questions).
   2. Topic drill explorer: dense interactive filterable matrix + custom quiz composer (not equal feature cards).
   3. Session history band: chronological progress chart + interactive session rows (honest empty state before first completed run).
   4. Exam workspace: distraction-reduced reading canvas (max 68ch) with contextual passage drawer and collapsible question navigator.

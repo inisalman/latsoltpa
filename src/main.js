@@ -349,7 +349,7 @@ function handleAction(action, target, event) {
 
     case 'start-full-sim':
       createSession({
-        title: 'Simulasi Penuh TPA OTO BAPPENAS (250 Soal)',
+        title: 'Simulasi Penuh Latihan Soal TPA (250 Soal)',
         mode: 'simulasi',
         questions: ALL_QUESTIONS,
         durationMinutes: FULL_EXAM_CONFIG.durationMinutes,
@@ -656,7 +656,7 @@ function handleAction(action, target, event) {
         }
       } else if (type === 'full-sim') {
         createSession({
-          title: 'Simulasi Penuh TPA OTO BAPPENAS (250 Soal)',
+          title: 'Simulasi Penuh Latihan Soal TPA (250 Soal)',
           mode: 'simulasi',
           questions: ALL_QUESTIONS,
           durationMinutes: FULL_EXAM_CONFIG.durationMinutes,

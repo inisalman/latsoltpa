@@ -1,7 +1,7 @@
 const KEYS = {
-  HISTORY: 'tpa_bappenas_history_v1',
-  ACTIVE: 'tpa_bappenas_active_v1',
-  PREFS: 'tpa_bappenas_prefs_v1',
+  HISTORY: 'latihan_tpa_history_v1',
+  ACTIVE: 'latihan_tpa_active_v1',
+  PREFS: 'latihan_tpa_prefs_v1',
 };
 
 const DEFAULT_PREFS = {
@@ -82,7 +82,7 @@ export function clearAllHistory() {
 export function exportSessionAsJson(session, analysis) {
   const payload = {
     exportedAt: new Date().toISOString(),
-    source: 'Simulasi-TPA-OTO-BAPPENAS.pdf',
+    source: 'Latihan Soal TPA (250 Soal)',
     session: {
       id: session.id,
       title: session.title,
@@ -92,7 +92,7 @@ export function exportSessionAsJson(session, analysis) {
       elapsedSeconds: analysis.elapsedSeconds,
     },
     score: {
-      estimatedBappenasScore: analysis.overallScaleScore,
+      estimatedTpaScore: analysis.overallScaleScore,
       readinessBand: analysis.band.label,
       accuracyPercent: analysis.accuracy,
       correct: analysis.correct,
